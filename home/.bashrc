@@ -112,10 +112,11 @@ else
 fi
 
 #OSX love
-os=`uname -s`
-case $os in
+os=$(uname -s)
+case "$os" in
     "Darwin" )
-        source ~/.profile
+        [ -f ~/.profile ] && source ~/.profile
+        ;;
 esac
 
 if [ -f $HOME/.bash_alias ]; then
